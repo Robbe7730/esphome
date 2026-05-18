@@ -11,6 +11,13 @@ class LIS3DHComponent : public i2c::I2CDevice, public Component {
   void setup() override;
   void loop() override;
   void dump_config() override;
+
+  void set_interrupt_pin(InternalGPIOPin *pin) { this->interrupt_pin_ = pin; }
+
+ private:
+  InternalGPIOPin *interrupt_pin_;
+  static void interrupt_received(LIS3DHComponent *arg);
+  bool got_interrupt = false;
 };
 
 }  // namespace lis3dh
